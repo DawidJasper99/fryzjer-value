@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>fryzjer</title>
+    <style>
+        table,tr,td,thead{
+            border: 1px black solid;
+            border-collapse: collapse;
+            text-align: center;
+            padding: 5px;
+        }
+        #formularz{
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <table>
+        <thead>
+            <td>Długość włosów</td>
+            <td>Cena</td>
+        </tr>
+        <tr>
+            <td>Krótkie</td>
+            <td id="krotkie_cena">25</td>
+        </tr>
+        <tr>
+            <td>Średnie</td>
+            <td id="srednie_cena">30</td>
+        </tr>
+        <tr>
+            <td>Półdługie</td>
+            <td id="poldlugie_cena">40</td>
+        </tr>
+        <tr>
+            <td>Długie</td>
+            <td id="dlugie_cena">50</td>
+        </tr>
+    </table>
+    <section id="formularz">
+        <h1>Promocja!</h1>
+        <input type="radio" name="radio" id="krotkie" value="25"> Krótkie
+        <input type="radio" name="radio" id="srednie" value="30"> Średnie
+        <input type="radio" name="radio" id="poldlugie" value="40"> Półdługie
+        <input type="radio" name="radio" id="dlugie" value="50"> Długie
+        <input type="submit" id="guzik" value="wyślij" >
+    </section>
+
+    <section id="wynik">
+
+    </section>
+
+    <script>
+        let guzik = document.getElementById('guzik');
+        guzik.addEventListener('click', sprawdz)
+
+        function sprawdz() {
+            let krotkiew = document.getElementById('krotkie').checked;
+            let sredniew = document.getElementById('srednie').checked;
+            let poldlugiew = document.getElementById('poldlugie').checked;
+            let dlugiew = document.getElementById('dlugie').checked;
+            let wynik = document.getElementById('wynik');
+
+            // let krotkieCena = Number(document.getElementById('krotkie_cena').innerText);
+            // let srednieCena = Number(document.getElementById('srednie_cena').innerText);
+            // let poldlugieCena = Number(document.getElementById('poldlugie_cena').innerText);
+            // let dlugieCena = Number(document.getElementById('dlugie_cena').innerText);
+
+            let cena = 0;
+
+            if (krotkiew){
+                cena = krotkie.value - 10;
+                wynik.innerHTML = `<p>Cena promocyjna: ${cena}zł</p>`;
+            }else if (sredniew){
+                cena = srednie.value - 10;
+                wynik.innerHTML = `<p>Cena promocyjna: ${cena}zł</p>`;
+            }else if (poldlugiew){
+                cena = poldlugie.value - 10;
+                wynik.innerHTML = `<p>Cena promocyjna: ${cena}zł</p>`;
+            }else if(dlugiew){
+                cena = dlugie.value - 10;
+                wynik.innerHTML = `<p>Cena promocyjna: ${cena}zł</p>`;
+            };
+        
+        };
+    
+    </script>
+</body>
+</html>
